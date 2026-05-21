@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Log in — SpendSense AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body class="auth-page">
+  <div class="auth-blob blob-pink"></div>
+  <div class="auth-blob blob-mint"></div>
+
+  <div class="auth-wrapper">
+    <a href="{{ url_for('home') }}" class="auth-back">← Back to home</a>
+
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="logo-icon">💸</span>
+        <span class="logo-text">SpendSense <em>AI</em></span>
+      </div>
+
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-sub">Log in to see your financial dashboard</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+        <div class="field-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required/>
+        </div>
+        <div class="field-group">
+          <label for="password">Password
+            <a href="#" class="field-link">Forgot?</a>
+          </label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required/>
+        </div>
+        <button type="submit" class="btn-primary btn-block">Log in →</button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <p class="auth-switch">Don't have an account? <a href="{{ url_for('signup') }}">Sign up free</a></p>
+    </div>
+
+    <div class="auth-side-info">
+      <div class="side-stat">
+        <div class="side-num">78</div>
+        <div class="side-label">avg. financial health score</div>
+      </div>
+      <div class="side-stat">
+        <div class="side-num">₹12k</div>
+        <div class="side-label">avg. monthly savings found</div>
+      </div>
+      <div class="side-quote">"Finally I know exactly where my money goes." — Priya, Chennai</div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
