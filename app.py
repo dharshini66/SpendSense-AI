@@ -1,6 +1,12 @@
 from flask import Flask, render_template, redirect, url_for, session, flash, request
-
+from flask_mysqldb import MySQL
 app = Flask(__name__)
+app.config['MYSQL_HOST'] = 'localhost'
+app.config['MYSQL_USER'] = 'root'
+app.config['MYSQL_PASSWORD'] = '142513'
+app.config['MYSQL_DB'] = 'spendsense_ai'
+app.config['MYSQL_PORT'] = 3307
+mysql = MySQL(app)
 app.secret_key = 'spendsense-ai-secret-key'
 
 # ─────────────────────────────────────────
@@ -129,6 +135,11 @@ def reports():
 
 
 # ─────────────────────────────────────────
-
+@app.route('/test_db')
+def test_db():
+    cur = mysql.connection.cursor()
+    cur.execute("SELECT 1")
+    cur.close()
+    return "Database connected successfully!"
 if __name__ == '__main__':
     app.run(debug=True)
